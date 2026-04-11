@@ -10,6 +10,44 @@ CLI 工具，为截图添加 macOS 窗口风格的装饰边框。
 npm install -g macshot
 ```
 
+## 本地开发
+
+先克隆仓库并安装依赖：
+
+```bash
+git clone <你的仓库地址或本仓库地址>
+cd macshot
+npm install
+```
+
+将 `src/` 编译到 `dist/`：
+
+```bash
+npm run build
+```
+
+使用示例图片在本地运行已构建的 CLI：
+
+```bash
+npm run start -- test-input.png
+node dist/cli.js test-input.png --theme sonoma --title "本地预览"
+```
+
+如果你想直接用 `macshot` 命令调试，可以全局链接当前包：
+
+```bash
+npm run dev:link
+macshot test-input.png --shadow
+```
+
+如果你想一次导出所有内置主题的预览图：
+
+```bash
+npm run preview:themes
+```
+
+脚本会把每个主题生成一张 PNG，输出到 `theme-previews/`。
+
 ## 使用
 
 ### 基础用法
@@ -61,14 +99,12 @@ macshot screenshot.png --ai --prompt "黄金时刻的海边日落"
 
 | 主题 | 描述 |
 |------|------|
-| `sonoma` | macOS Sonoma — 暖色金调 |
-| `ventura` | macOS Ventura — 深海蓝绿 |
-| `monterey` | macOS Monterey — 丰富紫罗兰 |
-| `sequoia` | macOS Sequoia — 森林绿到天蓝 |
-| `sunset` | 日落 — 橙粉紫渐变 |
-| `ocean` | 深海 — 深蓝到水绿 |
-| `aurora` | 极光 — 绿、青、紫 |
-| `lavender` | 薰衣草 — 紫粉柔和渐变 |
+| `sonoma` | macOS Sonoma — 亮粉到珊瑚橙渐变 |
+| `ventura` | macOS Ventura — 青绿到深青色渐变 |
+| `monterey` | macOS Monterey — 柔和藕紫到薰衣草渐变 |
+| `sequoia` | macOS Sequoia — 亮蓝到靛蓝渐变 |
+| `sunset` | 日落 — 蜜桃到亮粉渐变 |
+| `ocean` | 深海 — 深沉海军蓝渐变 |
 
 查看所有主题：
 

@@ -8,6 +8,44 @@ CLI tool to decorate screenshots with macOS window frames.
 npm install -g macshot
 ```
 
+## Local Development
+
+Clone the repo and install dependencies:
+
+```bash
+git clone <your-fork-or-this-repo-url>
+cd macshot
+npm install
+```
+
+Build the CLI from `src/` into `dist/`:
+
+```bash
+npm run build
+```
+
+Run the built CLI locally with the sample image:
+
+```bash
+npm run start -- test-input.png
+node dist/cli.js test-input.png --theme sonoma --title "Local Preview"
+```
+
+If you want to test the `macshot` command directly during development, link the package globally:
+
+```bash
+npm run dev:link
+macshot test-input.png --shadow
+```
+
+Generate preview images for every built-in theme:
+
+```bash
+npm run preview:themes
+```
+
+This writes one PNG per theme to `theme-previews/`.
+
 ## Usage
 
 ### Basic
@@ -59,14 +97,12 @@ Or use the `OPENAI_API_KEY` environment variable.
 
 | Theme | Description |
 |-------|-------------|
-| `sonoma` | macOS Sonoma — warm golden hour tones |
-| `ventura` | macOS Ventura — deep ocean blues and teals |
-| `monterey` | macOS Monterey — rich purple and violet |
-| `sequoia` | macOS Sequoia — forest green to sky blue |
-| `sunset` | Warm sunset — orange, pink, purple |
-| `ocean` | Deep ocean — dark blue to aqua |
-| `aurora` | Northern lights — green, teal, purple |
-| `lavender` | Soft lavender — purple to pink pastel |
+| `sonoma` | macOS Sonoma — vivid pink to coral-orange gradient |
+| `ventura` | macOS Ventura — aqua green to deep teal gradient |
+| `monterey` | macOS Monterey — soft mauve to lavender gradient |
+| `sequoia` | macOS Sequoia — bright blue to indigo gradient |
+| `sunset` | Warm sunset — peach to bright pink gradient |
+| `ocean` | Deep ocean — moody navy gradient |
 
 List all themes:
 

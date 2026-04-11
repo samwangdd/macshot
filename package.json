@@ -8,7 +8,9 @@
   },
   "scripts": {
     "build": "tsc",
-    "start": "node dist/cli.js"
+    "start": "node dist/cli.js",
+    "dev:link": "npm run build && npm link",
+    "preview:themes": "npm run build && node dist/preview-themes.js"
   },
   "keywords": ["screenshot", "macos", "cli"],
   "license": "MIT",
