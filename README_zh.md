@@ -75,6 +75,14 @@ macshot screenshot.png --padding 80 --radius 12 --shadow
 macshot screenshot.png -o output.png
 ```
 
+### 批量转换
+
+```bash
+macshot batch screenshot-1.png screenshot-2.png --theme ocean --out-dir ~/Downloads/macShot
+```
+
+批量模式会把每个文件输出为 `<原文件名>-macshot.png`，统一写入目标目录。
+
 ### AI 生成背景（需要 OpenAI API Key）
 
 ```bash
@@ -143,6 +151,12 @@ CLI 参数始终覆盖配置文件中的值。
 | `--ai` | `false` | 使用 DALL-E 生成背景 |
 | `--prompt <text>` | `"abstract gradient background"` | AI 背景提示词 |
 | `--list-themes` | — | 列出所有可用主题 |
+
+仅批量模式可用：
+
+| 参数 | 默认值 | 描述 |
+|------|--------|------|
+| `--out-dir <path>` | `./macshot-output` | `macshot batch` 的输出目录 |
 
 ## 许可证
 

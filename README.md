@@ -73,6 +73,14 @@ macshot screenshot.png --padding 80 --radius 12 --shadow
 macshot screenshot.png -o output.png
 ```
 
+### Batch Conversion
+
+```bash
+macshot batch screenshot-1.png screenshot-2.png --theme ocean --out-dir ~/Downloads/macShot
+```
+
+Batch mode writes each file as `<original-name>-macshot.png` into the target directory.
+
 ### AI Background (requires OpenAI API key)
 
 ```bash
@@ -141,6 +149,12 @@ CLI flags always override config file values.
 | `--ai` | `false` | Use DALL-E for background |
 | `--prompt <text>` | `"abstract gradient background"` | AI background prompt |
 | `--list-themes` | — | List available themes |
+
+Batch-only:
+
+| Flag | Default | Description |
+|------|---------|-------------|
+| `--out-dir <path>` | `./macshot-output` | Output directory for `macshot batch` |
 
 ## License
 
