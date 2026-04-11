@@ -29,6 +29,13 @@ interface CliOptions {
   listThemes?: boolean;
 }
 
+function getCommandOptions(command: Command): CliOptions {
+  if (typeof command.optsWithGlobals === 'function') {
+    return command.optsWithGlobals<CliOptions>();
+  }
+  return command.opts<CliOptions>();
+}
+
 function loadConfig(): ConfigFile {
   const configPath = resolve(homedir(), '.macshot.json');
   if (!existsSync(configPath)) return {};
@@ -90,7 +97,14 @@ export async function run(): Promise<void> {
   )
     .option('-o, --output <path>', 'Output file path')
     .option('--list-themes', 'List available themes')
-    .action(async (input: string | undefined, cmdOptions: CliOptions) => {
+    .action(
+      async (
+        input: string | undefined,
+        _options: CliOptions,
+        command: Command
+      ) => {
+      const cmdOptions = getCommandOptions(command);
+
       if (cmdOptions.listThemes) {
         listThemes();
         return;
@@ -111,7 +125,8 @@ export async function run(): Promise<void> {
         console.error(`❌ Error: ${message}`);
         process.exit(1);
       }
-    });
+      }
+    );
 
   applyCommonOptions(
     program
@@ -123,8 +138,9 @@ export async function run(): Promise<void> {
         'Output directory path (default: ./macshot-output)',
         'macshot-output'
       )
-  ).action(async (files: string[], cmdOptions: CliOptions) => {
-    const outDir = resolve(cmdOptions.outDir ?? 'macshot-output');
+  ).action(async (files: string[], _options: CliOptions, command: Command) => {
+    const options = getCommandOptions(command);
+    const outDir = resolve(options.outDir ?? 'macshot-output');
     let successCount = 0;
     let failureCount = 0;
 
@@ -133,7 +149,7 @@ export async function run(): Promise<void> {
     for (const input of files) {
       try {
         const outputPath = await compose(
-          buildComposeOptions(input, cmdOptions, config, getBatchOutputPath(input, outDir))
+          buildComposeOptions(input, options, config, getBatchOutputPath(input, outDir))
         );
         successCount += 1;
         console.log(`✅ Saved: ${outputPath}`);
